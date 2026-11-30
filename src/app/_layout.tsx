@@ -16,6 +16,9 @@ import { useEffect } from 'react'
 import { opcoesCabecalho } from '@/components/layout/opcoesCabecalho'
 import { QueryProvider } from '@/providers/QueryProvider'
 
+// Sem âncora, o modal (auth) seria o primeiro da pilha e viraria um card em vez de modal
+export const unstable_settings = { anchor: '(tabs)' }
+
 SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
