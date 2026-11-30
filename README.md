@@ -1,50 +1,84 @@
-# Welcome to your Expo app 👋
+# SAUF.BR — Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App mobile do **SAUF.BR**, a plataforma gratuita de orientação acadêmica. Tem o essencial do
+web no celular: explorar cursos, universidades, formas de ingresso e o calendário sem login,
+fazer o teste vocacional e treinar com os simulados do ENEM (recurso pago, por assinatura).
 
-## Get started
+O mobile não tem todas as telas do web. Ele consome a mesma **API Java (Spring Boot)** e segue
+os mesmos padrões de código do `sauf-web-front` (features por domínio, nomes em português,
+React Query para dados vindos da API).
 
-1. Install dependencies
+## Regras de acesso
 
+- Navegação (cursos, universidades, formas de ingresso, calendário) é livre, sem login.
+- **Favoritos**, **Minha conta** e o **Teste vocacional** pedem login.
+- Os **Simulados** exigem assinatura ativa; sem ela, a aba mostra os planos.
+
+## Stack
+
+- [Expo](https://expo.dev) SDK 58 + React Native + TypeScript, com React Compiler
+- [expo-router](https://docs.expo.dev/router/introduction) — rotas por arquivo, abas nativas e rotas tipadas
+- [@tanstack/react-query](https://tanstack.com/query) — dados vindos da API
+- [axios](https://axios-http.com) — cliente HTTP (sessão por cookie HttpOnly, como no web)
+- [react-hook-form](https://react-hook-form.com) + [zod](https://zod.dev) — formulários e validação
+- [lucide-react-native](https://lucide.dev) — ícones (os mesmos do web)
+- [react-native-gifted-charts](https://gifted-charts.netlify.app) — gráficos dos simulados
+- [react-native-marked](https://github.com/gmsgowtham/react-native-marked) — Markdown das questões e dos termos
+- [expo-image](https://docs.expo.dev/versions/latest/sdk/image) — imagens com cache
+
+## Pré-requisitos
+
+- Node.js 20 ou superior
+- O app **Expo Go** no celular, ou um emulador Android / simulador iOS
+- A API Java rodando (local ou uma URL de ambiente)
+
+## Como rodar
+
+1. Instale as dependências:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+2. Copie as variáveis de ambiente e ajuste a URL da API:
+   ```bash
+   cp .env.example .env
+   ```
+3. Suba o servidor do Expo e abra no celular pelo QR code (Expo Go) ou no emulador:
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Variáveis de ambiente
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Variável | Descrição | Exemplo |
+|---|---|---|
+| `EXPO_PUBLIC_API_URL` | URL base da API Java. No celular, `localhost` é o próprio celular: use o IP da máquina na rede | `http://192.168.0.10:8080/api/v1` |
+| `EXPO_PUBLIC_MOCK_ASSINATURA` | `true` simula assinatura ativa (só em desenvolvimento) | `false` |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Scripts
 
-## Get a fresh project
+| Comando | O que faz |
+|---|---|
+| `npx expo start` | Servidor de desenvolvimento |
+| `npx tsc --noEmit` | Checagem de tipos |
+| `npm run lint` | ESLint (config do Expo) |
 
-When you're ready, run:
+## Estrutura
 
-```bash
-npm run reset-project
+Resumo das pastas; o detalhe e as decisões estão em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+
+```
+src/
+  app/          rotas (expo-router): arquivos finos que só apontam para a tela
+  screens/      uma pasta por tela, com os componentes que só ela usa
+  features/     um domínio por pasta: api.ts, hooks.ts (React Query), types.ts, utils.ts
+  components/   ui/ (botão, card, chip, janela…) e layout/ (cabeçalho, verificação de acesso)
+  hooks/        hooks genéricos
+  lib/          cliente HTTP, erros da API e formatadores
+  routes/       paths.ts, os caminhos de todas as rotas
+  theme/        tokens.ts, cores, espaços e fontes (os mesmos do web)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Commits
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Mesmo padrão dos outros repositórios do SAUF: o código do card no começo, seguido da mensagem.
+Exemplo: `TR-469 Tela de revisão do simulado`.
