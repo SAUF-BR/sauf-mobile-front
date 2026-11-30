@@ -51,8 +51,10 @@ React Query para dados vindos da API).
 
 | Variável | Descrição | Exemplo |
 |---|---|---|
-| `EXPO_PUBLIC_API_URL` | URL base da API Java. No celular, `localhost` é o próprio celular: use o IP da máquina na rede | `http://192.168.0.10:8080/api/v1` |
+| `EXPO_PUBLIC_API_URL` | URL base da API Java. Em produção: `https://api.saufbr.com.br/api/v1`. Para a API local no celular, `localhost` é o próprio celular: use o IP da máquina na rede | `http://192.168.0.10:8080/api/v1` |
 | `EXPO_PUBLIC_MOCK_ASSINATURA` | `true` simula assinatura ativa (só em desenvolvimento) | `false` |
+
+O `.env.production` (versionado) é usado nos builds de produção, e o `.env.local` (não versionado) tem prioridade sobre o `.env` e, em builds feitos na sua máquina, também sobre o `.env.production`.
 
 ## Scripts
 
