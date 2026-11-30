@@ -2,6 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { ArrowLeft } from 'lucide-react-native'
 import { type ComponentRef, useRef } from 'react'
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { AvisoErro } from '@/components/ui/AvisoErro/AvisoErro'
 import { BarraProgresso } from '@/components/ui/BarraProgresso/BarraProgresso'
 import { Botao } from '@/components/ui/Botao/Botao'
@@ -134,7 +135,7 @@ export function Perguntas() {
           <GradeProgresso perguntas={perguntas} numeroAtual={numero} respostas={respostas} />
         </ScrollView>
 
-        <View style={estilos.rodape}>
+        <SafeAreaView edges={['bottom']} style={estilos.rodape}>
           <Botao
             disabled={ultima ? !podeConcluir : !alternativaSelecionada}
             carregando={finalizarTeste.isPending}
@@ -155,7 +156,7 @@ export function Perguntas() {
               </Botao>
             </View>
           </View>
-        </View>
+        </SafeAreaView>
       </View>
     </>
   )
@@ -169,7 +170,6 @@ const estilos = StyleSheet.create({
   opcoes: { gap: espacos.sm, marginVertical: espacos.sm },
   rodape: {
     padding: espacos.md,
-    paddingBottom: espacos.lg,
     gap: espacos.sm,
     backgroundColor: cores.superficie,
     borderTopWidth: StyleSheet.hairlineWidth,

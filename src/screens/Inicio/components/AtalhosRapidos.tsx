@@ -1,4 +1,4 @@
-import { Link } from 'expo-router'
+import { Link, router } from 'expo-router'
 import { GraduationCap, Lightbulb } from 'lucide-react-native'
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { Chip } from '@/components/ui/Chip/Chip'
@@ -17,26 +17,27 @@ export function AtalhosRapidos() {
         {destaques.map((atalho) => {
           const Icone = atalho.variante === 'verde' ? GraduationCap : Lightbulb
           return (
-            <Link key={atalho.id} href={atalho.para} asChild>
-              <Pressable
-                accessibilityRole="link"
-                style={({ pressed }) => [estilos.destaque, estilos[atalho.variante], pressed && estilos.pressionado]}
-              >
-                <View style={[estilos.icone, atalho.variante === 'azul' && estilos.iconeAmarelo]}>
-                  <Icone size={16} color={atalho.variante === 'azul' ? cores.azulPrimario : cores.sobreEscuro} />
-                </View>
-                <View>
-                  <Texto variante="corpoForte" cor="claro">
-                    {atalho.titulo}
+            // router.navigate em vez de <Link asChild>, que descarta o style em função do Pressable
+            <Pressable
+              key={atalho.id}
+              onPress={() => router.navigate(atalho.para)}
+              accessibilityRole="link"
+              style={({ pressed }) => [estilos.destaque, estilos[atalho.variante], pressed && estilos.pressionado]}
+            >
+              <View style={[estilos.icone, atalho.variante === 'azul' && estilos.iconeAmarelo]}>
+                <Icone size={16} color={atalho.variante === 'azul' ? cores.azulPrimario : cores.sobreEscuro} />
+              </View>
+              <View>
+                <Texto variante="corpoForte" cor="claro">
+                  {atalho.titulo}
+                </Texto>
+                {atalho.descricao ? (
+                  <Texto variante="pequeno" cor="claroSuave">
+                    {atalho.descricao}
                   </Texto>
-                  {atalho.descricao ? (
-                    <Texto variante="pequeno" cor="claroSuave">
-                      {atalho.descricao}
-                    </Texto>
-                  ) : null}
-                </View>
-              </Pressable>
-            </Link>
+                ) : null}
+              </View>
+            </Pressable>
           )
         })}
       </View>

@@ -2,6 +2,7 @@ import { Image } from 'expo-image'
 import { Redirect, router, Stack, useLocalSearchParams } from 'expo-router'
 import { type ComponentRef, memo, useEffect, useRef, useState } from 'react'
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { AvisoErro } from '@/components/ui/AvisoErro/AvisoErro'
 import { BarraProgresso } from '@/components/ui/BarraProgresso/BarraProgresso'
 import { Botao } from '@/components/ui/Botao/Botao'
@@ -347,7 +348,7 @@ function Execucao({ simulado }: { simulado: SimuladoDetalhe }) {
         </ScrollView>
 
         {/* Barra presa no rodapé: avançar, anterior e em branco sempre à mão */}
-        <View style={estilos.rodape}>
+        <SafeAreaView edges={['bottom']} style={estilos.rodape}>
           <Botao
             onPress={responderEAvancar}
             disabled={!selecionada && !modoFinalizar}
@@ -367,7 +368,7 @@ function Execucao({ simulado }: { simulado: SimuladoDetalhe }) {
               </Botao>
             </View>
           </View>
-        </View>
+        </SafeAreaView>
       </View>
     </>
   )
@@ -409,7 +410,6 @@ const estilos = StyleSheet.create({
   pontoNota: { width: 6, height: 6, borderRadius: 3, backgroundColor: cores.verdeMedio },
   rodape: {
     padding: espacos.md,
-    paddingBottom: espacos.lg,
     gap: espacos.sm,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: cores.borda,

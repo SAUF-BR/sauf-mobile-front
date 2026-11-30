@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { RefreshControl, ScrollView, StyleSheet, View, type ScrollViewProps } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { cores, espacos } from '@/theme/tokens'
 
 type TelaProps = ScrollViewProps & {
@@ -13,8 +14,9 @@ type TelaProps = ScrollViewProps & {
 }
 
 /**
- * Casca rolável de toda tela. O safe area fica com o contentInsetAdjustmentBehavior
- * nativo (regra ui-safe-area-scroll das react-native-skills), sem SafeAreaView.
+ * Casca rolável de toda tela. Na rolagem, o safe area fica com o
+ * contentInsetAdjustmentBehavior nativo (regra ui-safe-area-scroll das react-native-skills),
+ * sem SafeAreaView; só o rodapé fixo usa um.
  */
 export function Tela({
   children,
@@ -41,7 +43,13 @@ export function Tela({
       >
         {children}
       </ScrollView>
-      {rodape ? <View style={estilos.rodape}>{rodape}</View> : null}
+      {rodape ? (
+        // Soma a área da barra de navegação do aparelho. Nas abas o rodapé já fica acima
+        // dela, e o SafeAreaView não acrescenta nada
+        <SafeAreaView edges={['bottom']} style={estilos.rodape}>
+          {rodape}
+        </SafeAreaView>
+      ) : null}
     </View>
   )
 }
@@ -51,7 +59,6 @@ const estilos = StyleSheet.create({
   conteudo: { padding: espacos.md, gap: espacos.lg, paddingBottom: espacos.xl },
   rodape: {
     padding: espacos.md,
-    paddingBottom: espacos.lg,
     gap: espacos.sm,
     backgroundColor: cores.superficie,
     borderTopWidth: 1,

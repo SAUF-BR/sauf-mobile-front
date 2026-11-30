@@ -1,4 +1,4 @@
-import { Link } from 'expo-router'
+import { router } from 'expo-router'
 import { ChevronRight } from 'lucide-react-native'
 import { memo } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
@@ -19,24 +19,24 @@ export const UniversidadeCard = memo(function UniversidadeCard({ universidade }:
   const nomeCurto = obterNomeCurto(universidade)
 
   return (
-    <Link href={ROTAS.universidadeDetalhe(universidade.id)} asChild>
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel={universidade.nome}
-        style={({ pressed }) => [estilos.card, pressed && estilos.pressionado]}
-      >
-        <Imagem src={universidade.logoUrl} descricao={`Logo ${nomeCurto}`} rotuloPlaceholder="logo" style={estilos.logo} />
-        <View style={estilos.info}>
-          <Texto variante="corpoForte" numberOfLines={1}>
-            {nomeCurto}
-          </Texto>
-          <Texto variante="pequeno" cor="secundario">
-            {ROTULO_TIPO_UNIVERSIDADE[universidade.tipo]} · {formatarInteiro(universidade.totalCursos)} cursos
-          </Texto>
-        </View>
-        <ChevronRight size={18} color={cores.cinza} />
-      </Pressable>
-    </Link>
+    // router.navigate em vez de <Link asChild>, que descarta o style em função do Pressable
+    <Pressable
+      onPress={() => router.navigate(ROTAS.universidadeDetalhe(universidade.id))}
+      accessibilityRole="link"
+      accessibilityLabel={universidade.nome}
+      style={({ pressed }) => [estilos.card, pressed && estilos.pressionado]}
+    >
+      <Imagem src={universidade.logoUrl} descricao={`Logo ${nomeCurto}`} rotuloPlaceholder="logo" style={estilos.logo} />
+      <View style={estilos.info}>
+        <Texto variante="corpoForte" numberOfLines={1}>
+          {nomeCurto}
+        </Texto>
+        <Texto variante="pequeno" cor="secundario">
+          {ROTULO_TIPO_UNIVERSIDADE[universidade.tipo]} · {formatarInteiro(universidade.totalCursos)} cursos
+        </Texto>
+      </View>
+      <ChevronRight size={18} color={cores.cinza} />
+    </Pressable>
   )
 })
 

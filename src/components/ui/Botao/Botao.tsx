@@ -43,6 +43,9 @@ export function Botao({
       accessibilityRole="button"
       accessibilityState={{ disabled: desabilitado, busy: carregando }}
       disabled={desabilitado}
+      // As props extras vêm antes do style: o <Link asChild> repassa `style: undefined`,
+      // que apagaria o visual do botão
+      {...rest}
       style={({ pressed }) => [
         estilos.base,
         estilos[variante],
@@ -51,7 +54,6 @@ export function Botao({
         pressed && estilos.pressionado,
         desabilitado && estilos.desabilitado,
       ]}
-      {...rest}
     >
       <View style={estilos.conteudo}>
         {carregando ? <ActivityIndicator size="small" color={cor} /> : icone}
